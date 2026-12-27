@@ -107,6 +107,24 @@ header {
   box-shadow: inset 0 0 12px rgba(255, 68, 68, 0.2);
 }
 
+.pause-banner {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 20, 15, 0.92);
+  color: var(--epic);
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 4;
+}
+
+.pause-banner.active {
+  display: flex;
+}
+
 .enemy-header {
   display: flex;
   justify-content: space-between;
