@@ -530,3 +530,5 @@ footer {
 .reset-btn:hover {
   color: var(--primary);
 }
+.pause-banner { display: none; position: absolute; inset: 0; background: rgba(15, 20, 15, 0.92); color: var(--epic); font-size: 1.15rem; font-weight: bold; letter-spacing: 2px; justify-content: center; align-items: center; z-index: 4; }
+.pause-banner.active { display: flex; }
