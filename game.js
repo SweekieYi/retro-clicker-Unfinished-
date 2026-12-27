@@ -282,7 +282,7 @@ async function loadLeaderboard() {
   lbStatusEl.textContent = 'Загрузка данных...';
   try {
     const res = await fetch(SUPABASE_URL + '/rest/v1/leaderboard?select=name,score&order=score.desc&limit=10', {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+      headers: { 'apikey': SUPABASE_KEY }
     });
     if (!res.ok) throw new Error('Ошибка сети');
     const data = await res.json();
@@ -316,7 +316,6 @@ async function submitScore() {
       method: 'POST',
       headers: {
         'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY,
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
