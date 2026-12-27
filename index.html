@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RETRO CLICKER // 01</title>
+  <style>
+    :root {
+      --bg: #0f140f;
+      --panel: #151c15;
+      --primary: #33ff33;
+      --dim: #1d661d;
+      --text: #b8ffb8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--primary);
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Эффект старого монитора (полоски) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18),
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      border: 2px solid var(--primary);
+      background-color: var(--panel);
+      padding: 24px;
+      box-shadow: 0 0 20px rgba(51, 255, 51, 0.12);
+    }
+
+    header {
+      border-bottom: 1px dashed var(--dim);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .stats {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score {
+      font-size: 3rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(51, 255, 51, 0.4);
+    }
+
+    .sub-stats {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .click-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    #main-btn {
+      background: var(--bg);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: bold;
+      padding: 22px 44px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: transform 0.05s, background 0.1s;
+      box-shadow: 4px 4px 0 var(--dim);
+    }
+
+    #main-btn:hover {
+      background: #182618;
+    }
+
+    #main-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--dim);
+    }
+
+    .shop-title {
+      font-size: 0.95rem;
+      border-bottom: 1px dashed var(--dim);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .upgrades {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upgrade-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--dim);
+      padding: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .upgrade-item:hover:not(.disabled) {
+      border-color: var(--primary);
+    }
+
+    .upgrade-item.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .upg-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .upg-name {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .upg-desc {
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .upg-cost {
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .upg-count {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text);
+      font-weight: normal;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--dim);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span>SYS://CLICKER_V1</span>
+      <span id="save-status">AUTOSAVE: ON</span>
+    </header>
+
+    <div class="stats">
+      <div class="score" id="score">0</div>
+      <div class="sub-stats">
+        <span>КЛИК: +<span id="cpc">1</span></span>
+        <span>СЕК: +<span id="cps">0</span></span>
+      </div>
+    </div>
+
+    <div class="click-area">
+      <button id="main-btn">[ ДОБЫТЬ БИТ ]</button>
+    </div>
+
+    <div class="shop-title">Модули системы</div>
+    <div class="upgrades" id="upgrades-list"></div>
+
+    <footer>
+      <span>MEM: OK</span>
+      <button class="reset-btn" id="reset-btn">СБРОС ПРОГРЕССА</button>
+    </footer>
+  </div>
+
+  <script>
+    const defaultState = {
+      score: 0,
+      cpc: 1,
+      cps: 0,
+      upgrades: [
+        { id: 'cursor', name: 'Турбо-кнопка', desc: '+1 к клику', baseCost: 15, cost: 15, count: 0, type: 'cpc', power: 1 },
+        { id: 'script', name: 'Авто-скрипт', desc: '+1 бит/сек', baseCost: 50, cost: 50, count: 0, type: 'cps', power: 1 },
+        { id: 'server', name: 'Ретро-сервер', desc: '+8 бит/сек', baseCost: 250, cost: 250, count: 0, type: 'cps', power: 8 },
+        { id: 'mainframe', name: 'Мейнфрейм', desc: '+45 бит/сек', baseCost: 1200, cost: 1200, count: 0, type: 'cps', power: 45 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('retroClickerSave')) || JSON.parse(JSON.stringify(defaultState));
+
+    const scoreEl = document.getElementById('score');
+    const cpcEl = document.getElementById('cpc');
+    const cpsEl = document.getElementById('cps');
+    const upgradesListEl = document.getElementById('upgrades-list');
+    const mainBtn = document.getElementById('main-btn');
+    const resetBtn = document.getElementById('reset-btn');
+
+    // Простой ретро-звук через Web Audio API
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(freq = 440, duration = 0.04) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function renderUpgrades() {
+      upgradesListEl.innerHTML = '';
+      state.upgrades.forEach((upg, index) => {
+        const item = document.createElement('div');
+        item.className = 'upgrade-item' + (state.score < upg.cost ? ' disabled' : '');
+        item.innerHTML = `
+          <div class="upg-info">
+            <span class="upg-name">${upg.name}</span>
+            <span class="upg-desc">${upg.desc}</span>
+          </div>
+          <div class="upg-cost">
+            ${upg.cost} БИТ
+            <span class="upg-count">УР. ${upg.count}</span>
+          </div>
+        `;
+        item.onclick = () => buyUpgrade(index);
+        upgradesListEl.appendChild(item);
+      });
+    }
+
+    function updateUI() {
+      scoreEl.textContent = Math.floor(state.score);
+      cpcEl.textContent = state.cpc;
+      cpsEl.textContent = state.cps;
+
+      const items = upgradesListEl.children;
+      state.upgrades.forEach((upg, i) => {
+        if (items[i]) {
+          items[i].classList.toggle('disabled', state.score < upg.cost);
+        }
+      });
+    }
+
+    function buyUpgrade(index) {
+      const upg = state.upgrades[index];
+      if (state.score >= upg.cost) {
+        state.score -= upg.cost;
+        upg.count += 1;
+        upg.cost = Math.ceil(upg.baseCost * Math.pow(1.18, upg.count));
+
+        if (upg.type === 'cpc') state.cpc += upg.power;
+        if (upg.type === 'cps') state.cps += upg.power;
+
+        playBeep(660, 0.06);
+        saveGame();
+        renderUpgrades();
+        updateUI();
+      }
+    }
+
+    mainBtn.addEventListener('click', () => {
+      state.score += state.cpc;
+      playBeep(320, 0.03);
+      updateUI();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (confirm('Сбросить весь прогресс?')) {
+        localStorage.removeItem('retroClickerSave');
+        state = JSON.parse(JSON.stringify(defaultState));
+        renderUpgrades();
+        updateUI();
+      }
+    });
+
+    function saveGame() {
+      localStorage.setItem('retroClickerSave', JSON.stringify(state));
+    }
+
+    // Пассивный доход (10 раз в секунду для плавности)
+    setInterval(() => {
+      if (state.cps > 0) {
+        state.score += state.cps / 10;
+        updateUI();
+      }
+    }, 100);
+
+    // Автосохранение каждые 5 секунд
+    setInterval(saveGame, 5000);
+
+    renderUpgrades();
+    updateUI();
+  </script>
+</body>
+</html>
