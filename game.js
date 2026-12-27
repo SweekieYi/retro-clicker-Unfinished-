@@ -1,4 +1,4 @@
-const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_URL = 'https://miohfokjzfncyentgcle.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_DLBgPMxl6uDfpApafeLM5Q_K0GLrgiX';
 
 const enemyTemplates = [
