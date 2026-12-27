@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RETRO SLAYER // ROGUELIKE</title>
-  <link rel="stylesheet" href="style.css">
+  <title>RETRO SLAYER // ROGUELIKE V5</title>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
   <div class="layout">
     <div class="container">
       <header>
-        <span>SYS://SLAYER_V4</span>
+        <span>SYS://SLAYER_V5</span>
+        <button id="pause-btn" class="retro-btn" style="padding: 3px 8px; font-size: 0.78rem;">[ ПАУЗА ]</button>
         <span>УРОВЕНЬ: <strong id="stage">1</strong></span>
       </header>
 
@@ -22,6 +23,8 @@
       <div class="perk-progress">ДО СЛЕДУЮЩЕГО ПЕРКА: <strong id="kills-to-perk">10</strong> КИЛЛОВ</div>
 
       <div class="arena" id="arena">
+        <div class="pause-banner" id="pause-banner">// СИСТЕМА НА ПАУЗЕ //</div>
+
         <div class="enemy-header">
           <span id="enemy-name">ВИРУС_01</span>
           <span class="boss-tag">[ БОСС ]</span>
@@ -85,6 +88,6 @@
     </div>
   </div>
 
-  <script src="game.js"></script>
+  <script src="game.js?v=5"></script>
 </body>
 </html>
