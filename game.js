@@ -1,7 +1,6 @@
 const PROJECT_ID = 'miohfokjzfncyentgcle';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1pb2hmb2tqemZuY3llbnRnY2xlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzOTMzMTQsImV4cCI6MjExMzk2OTMxNH0.BZjMSTAtEeEGJdt9ubusJ1jaHjFdmo-YaSkTuKby8Ew';
 const SUPABASE_URL = 'https://' + PROJECT_ID + '.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_DLBgPMxl6uDfpApafeLM5Q_K0GLrgiX';
-
 const enemyTemplates = [
   { name: 'ЧЕРВЬ.EXE', art: '  /\\_/\\  \n ( o.o ) \n  > ^ <  ' },
   { name: 'ТРОЯН_V2', art: ' [x___x] \n /|   |\\ \n  /   \\  ' },
